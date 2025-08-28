@@ -96,6 +96,11 @@ Console output:
 
 And the outputs/result.json will contain full OCR text + detected diseases.
 
+Screenshots
+
+<img width="1725" height="923" alt="Screenshot 2025-08-28 223540" src="https://github.com/user-attachments/assets/20360d77-16c2-4f26-982b-362b9d8d8668" />
+
+
 📜 License
 
 MIT (for this scaffold). Ensure you have rights to any clinical data you process.
