@@ -1,0 +1,19 @@
+# Core
+spacy==3.7.2
+scispacy==0.5.1
+# Install the disease NER model (BC5CDR) directly from release URL
+https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.1/en_ner_bc5cdr_md-0.5.1.tar.gz
+
+# OCR stack
+pytesseract==0.3.13
+Pillow==10.4.0
+opencv-python==4.10.0.84
+scikit-image==0.24.0
+numpy>=1.26.0,<2.0.0
+
+# App & utilities
+python-dotenv==1.0.1
+pandas==2.2.2
+streamlit==1.38.0
+rich==13.7.1
+typer==0.12.3

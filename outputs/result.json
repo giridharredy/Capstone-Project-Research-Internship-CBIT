@@ -1,0 +1,20 @@
+{
+  "text": "Patient diagnosed with dengue and migraine.",
+  "diseases": [
+    "dengue",
+    "migraine"
+  ],
+  "spans": [
+    {
+      "text": "dengue",
+      "start": 23,
+      "end": 29
+    },
+    {
+      "text": "migraine",
+      "start": 34,
+      "end": 42
+    }
+  ],
+  "engine": "scispacy_en_ner_bc5cdr_md"
+}
