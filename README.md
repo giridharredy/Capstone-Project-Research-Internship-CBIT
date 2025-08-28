@@ -1,83 +1,101 @@
-# Disease Name Recognition from Doctor's Prescription
+🩺 Disease Name Recognition from Doctor's Prescription
 
 End-to-end project that:
-1) Performs OCR on uploaded prescription images.
-2) Extracts disease names using a biomedical NER model (SciSpaCy `en_ner_bc5cdr_md`).
-3) Provides both a CLI and a Streamlit app.
 
-## Quick Start
+Performs OCR on prescription images.
 
-### 1) Prerequisites
-- **Python 3.9–3.11** recommended.
-- **Tesseract OCR** must be installed on your system (CLI tool).  
-  - Windows: https://github.com/UB-Mannheim/tesseract/wiki
-  - macOS (Homebrew): `brew install tesseract`
-  - Ubuntu/Debian: `sudo apt-get update && sudo apt-get install -y tesseract-ocr`
+Extracts disease names using a biomedical NER model (scispacy_en_ner_bc5cdr_md).
 
-> If Tesseract is installed in a non-default path (especially on Windows), set it in `.env` (see below).
+Supports both a Command Line Interface (CLI) and a Streamlit Web App.
 
-### 2) Create & Activate a Virtual Environment
-```bash
+🚀 Quick Start
+1. Prerequisites
+
+Python 3.9–3.11 (recommended).
+
+Tesseract OCR installed:
+
+Windows → Download installer
+
+macOS → brew install tesseract
+
+Ubuntu/Debian → sudo apt-get update && sudo apt-get install -y tesseract-ocr
+
+👉 If Tesseract is installed in a non-default path (Windows users especially), set it in a .env file.
+
+2. Create & Activate Virtual Environment
 python -m venv .venv
+
 # Windows:
 .venv\Scripts\activate
+
 # macOS/Linux:
 source .venv/bin/activate
-```
 
-### 3) Install Requirements (takes a few minutes)
-```bash
+3. Install Dependencies
 pip install -r requirements.txt
-```
 
-> Note: The SciSpaCy model (`en_ner_bc5cdr_md`) is pinned and will be installed from the provided URL in `requirements.txt`.
 
-### 4) (Optional) Configure Environment
-Create a `.env` file in the project root to set Tesseract path if needed:
-```
+⚠️ The SciSpaCy model (en_ner_bc5cdr_md) will be installed automatically (large download).
+
+4. Configure Environment (Optional)
+
+Create a .env file if Tesseract isn’t in PATH:
+
 # Example (Windows)
 TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe
-```
 
-### 5) Run the CLI
-```bash
-python -m src.pipeline --image sample_data/example_prescription.jpg --out outputs/result.json
-```
-or if you already have text:
-```bash
+5. Run via CLI
+
+Process any prescription image placed in sample_data/:
+
+python -m src.pipeline --image sample_data/<your_image>.png --out outputs/result.json
+
+
+Or run directly on plain text (skips OCR):
+
 python -m src.pipeline --text "Patient diagnosed with dengue and migraine." --out outputs/result.json
-```
 
-### 6) Run the Streamlit App
-```bash
+6. Run Streamlit App
+
+Launch the interactive web app:
+
 streamlit run src/app.py
-```
-Then open the local URL that Streamlit prints out.
 
----
 
-## Project Structure
-```
+Upload your prescription image in the browser → extracted diseases will be displayed instantly.
+
+📂 Project Structure
 .
-├─ requirements.txt
-├─ README.md
-├─ .env.example
+├─ requirements.txt          # Dependencies
+├─ README.md                 # Project docs
+├─ .env.example              # Example env file for Tesseract
 ├─ src/
-│  ├─ ocr.py           # Image preprocessing + Tesseract OCR
-│  ├─ ner.py           # Disease NER via SciSpaCy
-│  ├─ pipeline.py      # CLI to run OCR → NER
-│  └─ app.py           # Streamlit UI
+│  ├─ ocr.py                 # Image → Text (Tesseract OCR)
+│  ├─ ner.py                 # NER using SciSpaCy
+│  ├─ pipeline.py            # CLI pipeline
+│  └─ app.py                 # Streamlit app
 ├─ sample_data/
-│  └─ example_prescription.jpg  # Put your images here (placeholder file is a blank stub).
-├─ outputs/            # OCR text & extracted diseases saved here
+│  └─ <your_prescriptions>.jpg|png  # Place multiple images here
+├─ outputs/
+│  └─ result.json            # Output file (diseases + OCR text)
 └─ tests/
-   └─ test_smoke.py    # Quick smoke test for imports
-```
+   └─ test_smoke.py          # Import sanity check
 
-## Notes & Tips
-- For messy images, try scanning or taking a clearer photo; OCR quality directly impacts NER quality.
-- The `en_ner_bc5cdr_md` model recognizes **DISEASE** and **CHEMICAL** entities; this project filters to **DISEASE** only.
-- If you cannot install SciSpaCy (restricted env), the app falls back to a simple dictionary-based disease matcher defined in `ner.py` (limited accuracy).
+📸 Example Run
+python -m src.pipeline --image sample_data/prescription1.png --out outputs/result.json
 
-## License
+
+Console output:
+
+✅ Diseases Found:
+- Fever
+- Malaria
+- Headache
+
+
+And the outputs/result.json will contain full OCR text + detected diseases.
+
+📜 License
+
 MIT (for this scaffold). Ensure you have rights to any clinical data you process.
